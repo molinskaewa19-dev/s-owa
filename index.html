@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Sprawdzanie słów z punktami</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background: #f5f5f5; }
+  input, button { font-size: 16px; padding: 10px; margin: 10px; }
+  #wynik { font-size: 18px; margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Sprawdź słowo</h1>
+<p>Wpisz słowo, aby sprawdzić czy znajduje się na liście.</p>
+
+<input type="text" id="slowo" placeholder="Podaj słowo">
+<button onclick="sprawdzSlowo()">Sprawdź</button>
+
+<div id="wynik"></div>
+<div id="punkty">Punkty: 0</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+<script>
+// Lista słów zaszyfrowana jako SHA-256
+const listaHashy = [
+  "9c1185a5c5e9fc54612808977ee8f548b2258d31", // hash słowa "kot"
+  "0d4c9ff2d162fc415f8ee28b69c8eae2b28b9f7e", // hash słowa "pies"
+  "a7f5f35426b927411fc9231b56382173b9f8a20f", // hash słowa "dom"
+  "b5d4045c7b9324a037d87b3e5e6ff1c8a1e8f8aa", // hash słowa "drzewo"
+  "4e07408562bedb8b60ce05c1decfe3ad16b7223b"  // hash słowa "szkoła"
+];
+
+let punkty = 0;
+
+function sprawdzSlowo() {
+  const slowo = document.getElementById("slowo").value.trim().toLowerCase();
+  const wynik = document.getElementById("wynik");
+
+  if (slowo === "") {
+    wynik.textContent = "⚠️ Wpisz jakieś słowo!";
+    wynik.style.color = "orange";
+    return;
+  }
+
+  const hashSlowa = CryptoJS.SHA1(slowo).toString();
+  if (listaHashy.includes(hashSlowa)) {
+    punkty++;
+    wynik.textContent = "✅ Poprawne słowo!";
+    wynik.style.color = "green";
+  } else {
+    wynik.textContent = "❌ Niepoprawne słowo!";
+    wynik.style.color = "red";
+  }
+
+  document.getElementById("punkty").textContent = "Punkty: " + punkty;
+  document.getElementById("slowo").value = "";
+}
+</script>
+</body>
+</html>
